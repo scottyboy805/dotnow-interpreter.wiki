@@ -1,4 +1,3 @@
-# Preprocessor Directives
 The following define directives can be used to change the behavior or profile the interpreter:
 
 * UNSAFE - Allows the interpreter to take advantage of unsafe code principles like pointers to execute CIL code quicker. This is not fully implemented yet and should be disabled in most cases for now.
