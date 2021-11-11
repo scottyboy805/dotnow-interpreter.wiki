@@ -23,5 +23,5 @@ Type mainType = module.GetType("Program");
 MethodInfo mainMethod = mainType.GetMethod("Main", BindingFlags.Public | BindingFlags.Static);
 
 // Invoke the main method
-mainMethod.Invoke(null, Environment.GetCommandLineArgs());
+mainMethod.Invoke(null, new object[] { Environment.GetCommandLineArgs() });
 ```
