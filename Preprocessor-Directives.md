@@ -1,5 +1,6 @@
 The following define directives can be used to change the behavior or profile the interpreter:
 
+* API_NET35 - Forces dotnow to use .Net 3.5 API's and C# 4 language features for compatibility with legacy Unity versions.
 * UNSAFE - Allows the interpreter to take advantage of unsafe code principles like pointers to execute CIL code quicker. This is not fully implemented yet and should be disabled in most cases for now.
 * UNITY_EDITOR - The interpreter is running inside the Unity editor environment. 'Debug.Log' will be used to provide additional information in errors.
 * UNITY_STANDALONE - The interpreter is running on a Unity standalone platform. Same feature as above (output to application log file, or debug console).
