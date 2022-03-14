@@ -12,7 +12,7 @@ Integration scripts are disabled by default because not all users will have the 
 1. Open the Unity project settings window (Edit -> Project Settings).
 2. Select the 'Player' tab in the left side panel.
 3. Scroll down until you find the field labeled 'Scripting Define Symbols'.
-4. Add 'RoslynCSharp' to that field and hit enter to recompile scripts.
+4. Add 'ROSLYNCSHARP' to that field and hit enter to recompile scripts.
 
 **Usage**
  
