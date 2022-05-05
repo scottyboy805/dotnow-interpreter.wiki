@@ -1,3 +1,11 @@
+**Roslyn C# and dotnow setup guide**
+
+You can find a useful setup guide [Here](https://forum.unity.com/threads/released-roslyn-c-runtime-c-compiler.651505/page-5#post-8102249) which covers how to setup Roslyn C# and dotnow so that they can work together on IL2CPP platforms like WebGL or Android.  
+
+***
+
+
+
 dotnow includes a number of scripts to integrate seamlessly with the [Roslyn C# runtime compiler](https://assetstore.unity.com/packages/tools/integration/roslyn-c-runtime-compiler-142753), available on the Unity asset store. Integration with this asset will allow you to compile and execute code at runtime on Il2CPP platforms.
 
 There are a few steps to enable the integration:
@@ -38,4 +46,4 @@ domain.CompileAndLoadMainSourceInterpreted(...);
 
 You will find that all normal Roslyn C# compile methods will also now have an interpreted counterpart. You are not just limited to compiling from source.
 
-That is all you need to do. You will then be able to find types and members as you would normally using the Roslyn C# scripting API, and any invocations will be executed by the interpreter. No need to work at a low level unless you really want to, as all the details are abstracted away.
+That is all you need to do. You will then be able to find types and members as you would normally using the Roslyn C# scripting API, and any invocations will be executed by the interpreter. No need to work at a low level unless you really want to, as all the details are abstracted away.> * 
