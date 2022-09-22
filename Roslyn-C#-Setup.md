@@ -1,5 +1,3 @@
-## Setup Guide
-
 This short guide will walk you through the necessary setup required for [Roslyn C# - Runtime Compiler](https://assetstore.unity.com/packages/tools/integration/roslyn-c-runtime-compiler-142753) and dotnow interpreter to work together at runtime on IL2CPP platforms. Once completed, you will be able to run the Roslyn C# demo game on WebGL or other IL2CPP platforms, where the gameplay involves writing C# code to navigate a mouse through a maze.
 
 With thanks to **Dustin_00** for creating this Roslyn C# + dotnow setup guide for IL2CPP platforms.
