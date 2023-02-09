@@ -19,7 +19,7 @@ With thanks to **Dustin_00** for creating this setup guide
 		2) [Compiler] Generate in Memory: Ensure **ENABLED** - Important to prevent IO issues on platforms such as Android or WebGL
 		3) [Compiler] Generate Symbols: Recommended **DISABLED**
 		4) Other settings can be set however required for your project and should cause no issues.
-6) In `Assets\RoslynCSharp\Examples`, select `RoslynCSharp.Examples`. If Inspector is showing error, open the file in your editor and delete out the platforms you don't have installed (I deleted the Linux and Mac stuff). Unity should now be happy.
+6) (Should be resolved in newer versions of Roslyn C#) In `Assets\RoslynCSharp\Examples`, select `RoslynCSharp.Examples`. If Inspector is showing error, open the file in your editor and delete out the platforms you don't have installed (I deleted the Linux and Mac stuff). Unity should now be happy.
 	1) Inspector > Assembly Definition References needs to have:
 		1) RoslynCSharp
 		2) RoslynCSharp.Compiler
