@@ -8,7 +8,7 @@ With thanks to **Dustin_00** for creating this setup guide
 
 1) Install Unity. The dotnow project is targeting Unity 2020.1 currently, but newer Unity versions can be used too if required. Go to https://unity3d.com/get-unity/download/archive click on `Unity 2020.x`, scroll to the bottom and download Unity `2020.1.0`.
 2) Grab the latest dotnow-interpreter from git and open up the project in Unity Editor Version 2020.1.0f1. Alternatively you can import the latest release .unitypackage from the [releases section](https://github.com/scottyboy805/dotnow-interpreter/releases).
-3) Import Roslyn C# into your dotnow-interpreter project
+3) Import [Roslyn C#](https://assetstore.unity.com/packages/tools/integration/roslyn-c-runtime-compiler-142753) into your dotnow-interpreter project via Package Manager > My Assets.
 4) Setup Player Settings:
 	1) File > Build Settings... > Player Settings... > Under Other Settings
 		1) Scripting Backend: IL2CPP
