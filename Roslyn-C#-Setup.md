@@ -13,16 +13,20 @@ With thanks to **Dustin_00** for creating this setup guide
 	1) File > Build Settings... > Player Settings... > Under Other Settings
 		1) Scripting Backend: IL2CPP
 		2) Scripting Define Symbols: (delete any other content and add) `ROSLYNCSHARP`
-5) In `Assets\RoslynCSharp\Examples`, select `RoslynCSharp.Examples`. If Inspector is showing error, open the file in your editor and delete out the platforms you don't have installed (I deleted the Linux and Mac stuff). Unity should now be happy.
+5) Setup Roslyn C# settings for IL2CPP platforms:
+	1) Tools > Roslyn C# > Settings
+		1) [Compiler] Allow Concurrent Compile: Ensure **DISABLED** - Important to prevent freezing issue on platforms such as WebGL
+		2) [Compiler] Generate in Memory: Ensure **ENABLED** - Important to prevent IO issues on platforms such as Android or WebGL
+6) In `Assets\RoslynCSharp\Examples`, select `RoslynCSharp.Examples`. If Inspector is showing error, open the file in your editor and delete out the platforms you don't have installed (I deleted the Linux and Mac stuff). Unity should now be happy.
 	1) Inspector > Assembly Definition References needs to have:
 		1) RoslynCSharp
 		2) RoslynCSharp.Compiler
 		3) dotnow
 		4) dotnow.Integration
-6) In `Assets\RoslynCSharp` Right-click `AssemblyReferences`  > Create > Roslyn C# > Assembly Reference Asset.
+7) In `Assets\RoslynCSharp` Right-click `AssemblyReferences`  > Create > Roslyn C# > Assembly Reference Asset.
 	1) Name it RoslynCSharp.Examples
 	2) In the Inspector, click `[Select Loaded Assembly]`, select `RoslynCSharp.Examples`
-7) In `RoslynCSharp\Examples` open the EscapeTheMazeExample scene
+8) In `RoslynCSharp\Examples` open the EscapeTheMazeExample scene
 	3) In the Hierarchy, click on MazeCrawler
 	4) In the Inspector, expand Assembly References to 7
 	5) Increment the counter and add mscorlib, so you likely see:
@@ -34,23 +38,23 @@ With thanks to **Dustin_00** for creating this setup guide
 		6) RoslynCSharp.Examples
 		7) mscorlib
 			1) Add any other references you need for run-time go here instead of using the Tools > Roslyn C# > Settings references section
-8) Remove all the default assembly references from the Roslyn C# compiler settings (to avoid errors caused by referencing assemblies by location)
+9) Remove all the default assembly references from the Roslyn C# compiler settings (to avoid errors caused by referencing assemblies by location)
 	1) Tools > Roslyn C# > Settings
-	2) Delete all references
-9) In `RoslynCSharp\Examples\Scripts` add a new  `MazeCrawlerProxy.cs` class, and put the `MazeCrawlerProxy.cs` code listed below in it
-10) In `Assets\RoslynCSharp\Examples\Scrips` open `MazeCrawlerExmaple.cs` and change `CompileAndLoadMainSource` to `CompileAndLoadMainSourceInterpreted` 
-11) Want to make your Build Dev debugging a little easier? Then continue:
+	2) Delete all references (Under `References` list view)
+10) In `RoslynCSharp\Examples\Scripts` add a new  `MazeCrawlerProxy.cs` class, and put the `MazeCrawlerProxy.cs` code listed below in it
+11) In `Assets\RoslynCSharp\Examples\Scrips` open `MazeCrawlerExmaple.cs` and change `CompileAndLoadMainSource` to `CompileAndLoadMainSourceInterpreted` 
+12) Want to make your Build Dev debugging a little easier? Then continue:
 	1) In the Hierarchy, right-click > Create empty > name it Logger
 		1) Add a new script file to it and name that script Logger.
 			1) Replace the generated code with the `Logger.cs` code below
-12) Open `Asset\Examples\CodeTemplates` and edit MazeCrawlerSolution.txt
+13) Open `Asset\Examples\CodeTemplates` and edit MazeCrawlerSolution.txt
 	1) Jump to the end of the file, and right before the `return moveDirection;` line, add: `Debug.Log($"script picks: {moveDirection}");`
-13) Open File > Build Settings...
+14) Open File > Build Settings...
 	1) Click `[Add open scene]` and in the scene list, check it and uncheck SnakeGame
 	2) `[Build]` the app
-14) Run the app when building is complete
+15) Run the app when building is complete
 	1) Edit the script, click on `[Example Script]`, close the window, click play
-15) Open `Game Log.txt` and see something like:
+16) Open `Game Log.txt` and see something like:
 
 	9/18/2022 10:41:33 AM
 	App Started
