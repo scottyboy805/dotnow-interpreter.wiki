@@ -94,10 +94,10 @@ Debug.Log(data.Primitive.Int32);
 Debug.Log((ulong)data.Primitive.Int64);    // We must cast back to unsigned values
 
 // Object example (UnityEngine.Transform)
-Transform t = (Transform)data.refValue);
+Transform t = (Transform)data.refValue;
 
 // Unknown type example
-switch(date.type)
+switch(data.type)
 {
     case ObjectType.Int16: Debug.Log("short"); break;
     case ObjectType.Single: Debug.Log("float"); break;
@@ -126,7 +126,7 @@ A direct call binding should be implemented for each specific interop method, wh
 
 ## Static Direct Call Example
 
-Here is an example of a direct call binding for the static `Component.FindObjectOfType` method. This is a good method to use as an example because it accepts multiple parameters and must return a vaue, so it will show how the StackData strruct can be used to achieve that. We will also shown an instance method example for clarity:
+Here is an example of a direct call binding for the static `Component.FindObjectOfType` method. This is a good method to use as an example because it accepts multiple parameters and must return a vaue, so it will show how the StackData struct can be used to achieve that. We will also show an instance method example for clarity:
 
 ```cs
 [Preserve]
