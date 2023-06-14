@@ -124,6 +124,8 @@ myInt = (int)data.UnboxAsType(TypeCode.Int32);        // Much more performant if
 Direct call bindings are special methods that will be called by the interpreter and that should invoke a specific interop method. Direct call bindings are not required but should be implemented where performance is a concern, as they can avoid an expensive relfection invoke call which would otherwise be required by making use of information known at compile time. 
 A direct call binding should be implemented for each specific interop method, where an interop method is simply any method that may be called from interpreted code, but is running on the native backed (mono/IL2CPP). For example, `Debug.Log` would be an example of an interop call. Note that a direct call binding will need to be implemented for each overload of a given method.
 
+## Static Direct Call Example
+
 Here is an example of a direct call binding for the static `Component.FindObjectOfType` method. This is a good method to use as an example because it accepts multiple parameters and must return a vaue, so it will show how the StackData strruct can be used to achieve that. We will also shown an instance method example for clarity:
 
 ```cs
@@ -159,6 +161,9 @@ stack[offset].type = ObjectType.Ref;
 ```
 
 That is it for a static method, it is not too difficuly once you understand how the arguments are provided and how rturn values must be loaded.
+
+## Instance Direct Call Example
+
 Lets move on to an example of an instance method which is very slightly different but still uses the same principals:
 
 For this example we will use the `GameObject.GetComponentInChildren` because it is an instance method with 2 arguments and must return a value, so we can shown how that would look as a direct call binding. Here is the direct call binding defenition just for clarity:
@@ -171,7 +176,7 @@ public static void UnityEngine_Component_GetComponentInChildren(StackData[] stac
 }
 ``` 
 
-// For instance methods the offset always points to the object instance that the method was called for, which in this case would be a GameObject instance. Wer can load that quite simply:
+For instance methods the offset always points to the object instance that the method was called for, which in this case would be a GameObject instance. Wer can load that quite simply:
 
 ```cs
 GameObject instance = (GameObject)stack[offset].refValue;
