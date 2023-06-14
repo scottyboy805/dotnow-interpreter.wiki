@@ -160,13 +160,13 @@ stack[offset].refValue = result;
 stack[offset].type = ObjectType.Ref;
 ```
 
-That is it for a static method, it is not too difficuly once you understand how the arguments are provided and how rturn values must be loaded.
+That is it for a static method, it is not too difficult once you understand how the arguments are provided and how return values must be loaded.
 
 ## Instance Direct Call Example
 
 Lets move on to an example of an instance method which is very slightly different but still uses the same principals:
 
-For this example we will use the `GameObject.GetComponentInChildren` because it is an instance method with 2 arguments and must return a value, so we can shown how that would look as a direct call binding. Here is the direct call binding defenition just for clarity:
+For this example we will use the `GameObject.GetComponentInChildren` because it is an instance method with 2 arguments and must return a value, so we can show how that would look as a direct call binding. Here is the direct call binding definition just for clarity:
 
 ```cs
 [Preserve]
@@ -176,13 +176,13 @@ public static void UnityEngine_Component_GetComponentInChildren(StackData[] stac
 }
 ``` 
 
-For instance methods the offset always points to the object instance that the method was called for, which in this case would be a GameObject instance. Wer can load that quite simply:
+For instance methods the offset always points to the object instance that the method was called for, which in this case would be a GameObject instance. We can load that quite simply:
 
 ```cs
 GameObject instance = (GameObject)stack[offset].refValue;
 ```
 
-// Arguments for instance methods work exactly the same as static methods, only they are stored at the next slot in the array, so argument 0 is +1, argument 1 is +2, etc:
+Arguments for instance methods work exactly the same as static methods, only they are stored at the next slot in the array, so argument 0 is + 1, argument 1 is + 2, etc:
 
 ```cs
 // Get the type parameter
