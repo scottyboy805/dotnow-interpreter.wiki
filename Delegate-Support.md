@@ -1,7 +1,7 @@
 Delegates are currently in a WIP state as they have been tricky to support due to the AOT restrictions required to support IL2CPP. Since the current state of deleghates is partially supported, the following section will outline which types of delegates are supported and which are not.
 
 # Custom Delegates
-For the moment, custom delegates are not supported although they may work in certain cases and there is a proof of concept tested which indicates that it should be possible to support in a similar way as Action or Func. That will come from future work though so for the moment delegates like the following may work in certain situations such as non-interop (Pure interpreted) and maybe a few other cases, but you should stick to `System.Action` or `System.Func` if possible for must better delegate support:
+For the moment, custom delegates are not supported although they may work in certain cases and there is a proof of concept tested which indicates that it should be possible to support in a similar way as Action or Func. That will come from future work though so for the moment delegates like the following may work in certain situations such as non-interop (Pure interpreted) and maybe a few other cases, but you should stick to `System.Action` or `System.Func` if possible for much better delegate support:
 
 ```cs
 public delegate string ExampleDelegate(int value);
