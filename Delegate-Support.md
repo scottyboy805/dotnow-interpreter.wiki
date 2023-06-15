@@ -52,4 +52,4 @@ _**Primitive** used as a generic argument in this table indicates a built-in val
 Note that only some combinations of Func(T) and Func(T0, T1) were covered but these same results should apply when using Func with multiple parameters (up to a limit of 2, plus one return value = 3 generic parameters) such as Func(T0, T1, T2). 
 
 
-Additional Info: There may be some edge cases or mixed cases not covered by these tests. In such a case it is best to open an issue with a small repro project so that the issue can either be fixed or the table can be updated to reflect the result if no immediate fix can be implemented easily.
+_Additional Info: There may be some edge cases or mixed cases not covered by these tests. In such a case it is best to open an issue with a small repro project so that the issue can either be fixed or the table can be updated to reflect the result if no immediate fix can be implemented easily._
