@@ -1,0 +1,40 @@
+# Roslyn C# 2.0 - Integration with dotnow
+
+This guide covers the setup required for Roslyn C# version 2.0 with dotnow interpreter.
+
+As with Roslyn C# version 1.0, dotnow includes a number of scripts to integrate seamlessly with Roslyn C# 2.0, which is a standalone asset in itself available on the Unity asset store. Integration with this asset will allow you to compile and execute code at runtime on IL2CPP platforms.
+
+## **Import Roslyn 2.0**  
+Use the Unity package manager to download and import the latest version of Roslyn C# 2.0 into your project, if it has not already been added.
+
+## **Import dotnow**  
+Grab the latest dotnow release or clone the repo, and import the contents into your project if you have not done already. 
+
+## **Enable Roslyn 2.0 Integration**  
+Roslyn C# 2.0 no longer requires specific options to be set for various platforms, and not this is all handled automatically. The correct configuration will be used automatically for the detected platform, and any changes made to settings required for the platform will be logged in the console just for information purposes. For example: On WebGL the concurrent compile option is not supported due to a lack of threading support, so this option will be automatically disabled.
+It means the only setup required for IL2CPP platforms is simply to enable the integration with dotnow, and then use the `Interpreted` version of the API. Firstly to enable the integrations support you should simply add the following define symbol in the player settings:
+
+```ROSLYNCSHARP_20```
+
+If you want to be able to run the included playground demo on any IL2CPP platform, then you should also add the following define symbols which will simply cause the demo code to use dotnow for execution rather than Mono-Jit:
+
+```DOTNOW```
+
+## Use Dotnow Execution
+
+After following the above steps, dotnow and Roslyn C# 2.0 should be setup and ready to work together to compile and execute code on any IL2CPP platform. The only remaining task is to ensure that you are using dotnow calls when compiling or loading, otherwise you can run into errors or exceptions if you try to use the Mono-Jit API's on an IL2CPP platform, Usually along the lines of: `No AOT code generated for target platform`.
+
+This simply means appending the word `Interpreted` to any Roslyn C# method used for compiling or loading, which will cause dotnow to be used as a runtime backend. For example, the following methods from the Roslyn C# 2.0 API become the following when using dotnow:
+
+```cs
+// Create domain for compiling and loading
+ScriptDomain domain = new ScriptDomain();
+
+// This method becomes (using Mono-Jit backend)...
+domain.CompileAndLoadSource(cSharpSourceString);
+
+// The interpreted version (Using dotnow backend)!
+domain.CompileAndLoadSourceInterpreted(cSharpSourceString);
+```
+
+The same applies for almost all Compile and Load type API's that Roslyn C# 2.0 provides, however there are one or two helper variants which have not yet been implemented, but there is usually a very close alternative.
