@@ -38,3 +38,27 @@ domain.CompileAndLoadSourceInterpreted(cSharpSourceString);
 ```
 
 The same applies for almost all Compile and Load type API's that Roslyn C# 2.0 provides, however there are one or two helper variants which have not yet been implemented, but there is usually a very close alternative.
+
+###### IMPORTANT - You may need to add an assembly definition reference to `dotnow.Integration` to be able to access the `...Interpreted` collection of API's.
+
+
+# Troubleshooting
+
+<details>
+<summary>
+<b>Cannot load assembly using IL2CPP backend!</b>
+</summary>
+
+This error indicates that you are trying to use the normal Roslyn C# API on an IL2CPP platform. To fix it simply make sure you are using `CompileAndLoadSourceInterpreted` for example instead of `CompileAndLoadSource`, or the appropriate variant for your use case.
+</details>
+
+<details>
+<summary>
+<b>No AOT code was generated...</b>
+</summary>
+
+This error indicates that Unity has performed code stripping of API's that you wish to use from compiled code. If your main project does not use the `Animator` class for example, during IL2CPP building it Unity will not compile the native code for that class. If your compiled code want to use the `Animator` at runtime, then the result is this error because there is simply no code available.
+The solution it to configure a suitable `link.xml` file so that you can specify which API's should not be stripped from the game. If in doubt, you can use this [link file](https://github.com/scottyboy805/dotnow-interpreter/blob/master/Assets/link.xml) from dotnow which is a good starting point.
+
+Another possible cause for this error is that you are using generics from compiled code which has some limitations on IL2CPP. In such a case it will usually not be possible to fix this due to limitations, other that using the same generic type instance in your main project (It will force AOT code for that specific generic instance to be generated). 
+</details>
